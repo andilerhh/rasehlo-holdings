@@ -1,16 +1,13 @@
-DRIVEASSIST WEBSITE — FORMSPREE VERSION
+VERSION 1 — PROFESSIONAL UPGRADE
 
-FLOW: Home → Learners Driving Test Assistance → Registration → Formspree → Confirmation.
+Keeps the existing navy/gold visual identity and page structure, with improved messaging, TETA trust cues and a professional driver learnership enquiry pathway.
 
-SETUP:
-1. Create a Formspree account and New Form.
-2. Copy the Form Endpoint, e.g. https://formspree.io/f/abcd1234.
-3. In learners-test.html replace YOUR_FORM_ID with your real form ID.
-4. Replace YOUR-DOMAIN.com in the _next hidden field with your real domain.
-5. Deploy and test.
+IMPORTANT: Replace placeholder phone/email/social links and verify the accreditation number, scope, programme eligibility, duration, qualification details and availability before publishing. The booking form endpoint should also be tested and confirmed.
 
-Formspree receives fields with name attributes. The form includes personal details, vehicle type, preferred location/date and additional information.
-
-IMPORTANT: the form asks for ID number, date of birth and residential address. Confirm the business genuinely needs each field before going live and protect access to the resulting submissions appropriately.
-
-This version uses Formspree for registration submissions. It does not create an availability calendar. An actual time-slot calendar can be added later if needed.
+UPDATE — GALLERY, HERO ANIMATION, CONTACT DETAILS
+- New page: gallery.html (added to the menu and footer automatically).
+  To add photos: copy them into images/gallery/, then add one line per photo to GALLERY in js/data.js.
+  Filter buttons are created from the categories you use. Landscape photos show wider automatically.
+  Visitors can tap a photo to open it full-screen and swipe or use the arrow keys to move between photos.
+- Home page hero now shows a truck, a learner car (L plate) and a motorcycle driving past.
+- Contact details: Tel 011 264 0215, Cell 082 927 9919, Rasehlo@telkomsa.net (edit in js/data.js).
