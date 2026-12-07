@@ -52,6 +52,16 @@ const COURSES = [
     audience: "Any driver who wants to stay safer on the road.",
     develops: ["Hazard awareness", "Anticipation", "Responsible road behaviour"],
     duration: "About 1.5 hours per lesson", price: "" },
+  { id: "rider-defensive", name: "Rider Defensive Techniques",
+    description: "Learn to spot hazards early, position yourself safely and stay in control on a motorcycle.",
+    audience: "Motorcyclists who want to ride more safely and confidently.",
+    develops: ["Hazard scanning", "Safe lane positioning", "Emergency braking and swerving"],
+    duration: "Confirmed with your booking", price: "" },
+  { id: "msi", name: "Motorcycle Safety Institute Courses",
+    description: "Enquire about Motorcycle Safety Institute (MSI) rider courses, from urban commuting skills to advanced riding.",
+    audience: "Riders at any level, and people interested in becoming riding instructors.",
+    develops: ["Urban and advanced riding skills", "Group riding and road safety", "Instructor pathway"],
+    duration: "Varies by course", price: "Enquire for course details" },
   { id: "learnership", name: "Professional Driver Learnership",
     description: "Enquire about professional driver learnership opportunities and the training pathway offered by Rasehlo Holdings.",
     audience: "People interested in developing the skills required for professional driving.",
@@ -96,8 +106,16 @@ const FAQS = [
    Optional extras on the { } form: alt (screen-reader text), date.
    UNSORTED only appears on the website while it has photos in it. */
 const DDT = [
+  "certificate-01.jpg",
+  "certificate-02.jpg",
+  "certificate-12.jpg",
 ];
 const MSI = [
+  "training-07.jpg",
+  "training-08.jpg",
+  "training-09.jpg",
+  "training-10.jpg",
+  "training-11.jpg",
 ];
 const NOVICE = [
 ];
