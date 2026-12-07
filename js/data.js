@@ -86,28 +86,45 @@ const FAQS = [
 ];
 
 /* ===== Gallery =====
-   1. Put your photos in the folder images/gallery/
-   2. Add one line per photo below (copy an example and change it).
-   - src:      path to the photo
-   - caption:  the title shown under the photo (leave "" for now and fill in later)
-   - alt:      optional description for screen readers
-   - category: any name you like; a filter button is created for each one
-               (e.g. "Certificates", "Training", "Achievements")
-   - date:     optional, e.g. "March 2026"
-   Landscape photos are shown wider automatically. Newest first works best. */
-const GALLERY = [
-  { src: "images/gallery/certificate-01.jpg", caption: "", alt: "Learners holding their certificates of attendance outdoors with a trainer", category: "Certificates", date: "" },
-  { src: "images/gallery/certificate-02.jpg", caption: "", alt: "Learners holding certificates of attendance outside a lodge entrance", category: "Certificates", date: "" },
-  { src: "images/gallery/certificate-03.jpg", caption: "", alt: "A trainer presenting a certificate of attendance with a handshake", category: "Certificates", date: "" },
-  { src: "images/gallery/certificate-04.jpg", caption: "", alt: "Two learners holding certificates of attendance with a trainer", category: "Certificates", date: "" },
-  { src: "images/gallery/certificate-05.jpg", caption: "", alt: "Two learners holding certificates of attendance with a trainer indoors", category: "Certificates", date: "" },
-  { src: "images/gallery/certificate-06.jpg", caption: "", alt: "Three learners holding certificates of attendance in a training room", category: "Certificates", date: "" },
-  { src: "images/gallery/training-07.jpg", caption: "", alt: "Riders practising on a cone course during practical training", category: "Training", date: "" },
-  { src: "images/gallery/training-08.jpg", caption: "", alt: "A rider on a practical training course with cones and marked lines", category: "Training", date: "" },
-  { src: "images/gallery/training-09.jpg", caption: "", alt: "Delivery riders practising slow-speed control around cones", category: "Training", date: "" },
-  { src: "images/gallery/training-10.jpg", caption: "", alt: "Delivery riders on motorcycles at the practical training area", category: "Training", date: "" },
-  { src: "images/gallery/training-11.jpg", caption: "", alt: "A rider approaching the cone course during practical assessment", category: "Training", date: "" },
-  { src: "images/gallery/certificate-12.jpg", caption: "", alt: "Learners and a trainer holding certificates of attendance in a courtyard", category: "Certificates", date: "" },
+   The Gallery page shows one titled section per group below.
+   TO MOVE A PHOTO: cut its line and paste it into the list you want
+   (DDT, MSI, NOVICE, TRAINING, or UNSORTED). That is all.
+   TO ADD A PHOTO: copy it into images/gallery/ and add a line like
+        "my-photo.jpg",
+   or, with a title shown under it:
+        { file: "my-photo.jpg", caption: "Cohort of March 2026" },
+   Optional extras on the { } form: alt (screen-reader text), date.
+   UNSORTED only appears on the website while it has photos in it. */
+const DDT = [
+];
+const MSI = [
+];
+const NOVICE = [
+];
+const TRAINING = [
+  "training-07.jpg",
+  "training-08.jpg",
+  "training-09.jpg",
+  "training-10.jpg",
+  "training-11.jpg",
+];
+const UNSORTED = [
+  "certificate-01.jpg",
+  "certificate-02.jpg",
+  "certificate-03.jpg",
+  "certificate-04.jpg",
+  "certificate-05.jpg",
+  "certificate-06.jpg",
+  "certificate-12.jpg",
+];
+
+/* Section titles and order on the page */
+const GALLERY_SECTIONS = [
+  { title: "Defensive Driving Training (DDT)", note: "Certificates", photos: DDT },
+  { title: "Motorcycle Safety Institute Course (MSI)", note: "Certificates", photos: MSI },
+  { title: "Novice Training", note: "Certificates", photos: NOVICE },
+  { title: "Practical Training", note: "", photos: TRAINING },
+  { title: "More Certificate Photos", note: "", photos: UNSORTED, hideIfEmpty: true },
 ];
 
 /* Future-ready slots: fill these when the features arrive. */

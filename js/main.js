@@ -52,34 +52,35 @@ function setupBooking() {
 }
 
 function setupGallery() {
-  const grid = $("#gallery-grid"); if (!grid) return;
-  const items = typeof GALLERY !== "undefined" ? GALLERY.filter(g => g && g.src) : [];
-  if (!items.length) { grid.outerHTML = `<div class="card gallery-empty"><h2>Photos coming soon</h2><p>We are adding photos of our learners, certificate days and training. Check back soon.</p></div>`; return; }
-  const cats = [...new Set(items.map(g => g.category).filter(Boolean))];
-  const filters = $("#gallery-filters");
-  if (cats.length > 1) filters.innerHTML = ["All", ...cats].map((c, i) => `<button type="button" class="chip" aria-pressed="${i === 0}" data-cat="${esc(c)}">${esc(c)}</button>`).join("");
-  grid.innerHTML = items.map((g, i) => `<figure class="g-item" data-cat="${esc(g.category || "")}">
-    <button type="button" class="g-open" data-i="${i}" aria-label="View larger: ${esc(g.caption || g.alt || "photo")}"><img src="${esc(g.src)}" alt="${esc(g.alt || g.caption || "")}" loading="lazy" decoding="async"></button>
-    <figcaption>${esc(g.caption || "")}${g.date ? `<span>${esc(g.date)}</span>` : ""}</figcaption></figure>`).join("");
-  grid.querySelectorAll("img").forEach(img => {
+  const host = $("#gallery-sections"); if (!host) return;
+  const items = [];
+  const norm = p => (typeof p === "string" ? { file: p } : p) || {};
+  host.innerHTML = GALLERY_SECTIONS.map((sec, si) => {
+    const photos = (sec.photos || []).map(norm).filter(p => p.file);
+    if (!photos.length && sec.hideIfEmpty) return "";
+    const id = "g-" + si;
+    const body = photos.length ? `<div class="g-grid">${photos.map(p => {
+      const i = items.push({ src: "images/gallery/" + p.file, caption: p.caption || "", alt: p.alt || p.caption || sec.title, date: p.date || "" }) - 1;
+      const g = items[i];
+      return `<figure class="g-item"><button type="button" class="g-open" data-i="${i}" aria-label="View larger: ${esc(g.alt)}"><img src="${esc(g.src)}" alt="${esc(g.alt)}" loading="lazy" decoding="async"></button>
+      <figcaption>${esc(g.caption)}${g.date ? `<span>${esc(g.date)}</span>` : ""}</figcaption></figure>`;
+    }).join("")}</div>` : `<p class="gallery-soon">Photos coming soon.</p>`;
+    return `<section class="g-section" aria-labelledby="${id}"><h2 id="${id}">${esc(sec.title)}</h2>${sec.note ? `<p class="g-note">${esc(sec.note)}</p>` : ""}${body}</section>`;
+  }).join("");
+  host.querySelectorAll("img").forEach(img => {
     const fig = img.closest(".g-item");
     const mark = () => { if (img.naturalWidth > img.naturalHeight * 1.15) fig.classList.add("wide"); };
     img.complete && img.naturalWidth ? mark() : img.addEventListener("load", mark);
     img.addEventListener("error", () => fig.remove());
   });
-  filters.addEventListener("click", e => {
-    const b = e.target.closest(".chip"); if (!b) return;
-    filters.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c === b));
-    grid.querySelectorAll(".g-item").forEach(f => f.hidden = b.dataset.cat !== "All" && f.dataset.cat !== b.dataset.cat);
-  });
   // Lightbox
   const box = $("#lightbox"), big = $("#lb-img"), cap = $("#lb-cap");
   let cur = 0, lastFocus = null;
-  const visible = () => [...grid.querySelectorAll(".g-item:not([hidden]) .g-open")].map(b => +b.dataset.i);
-  const show = i => { cur = i; const g = items[i]; big.src = g.src; big.alt = g.alt || g.caption || ""; cap.textContent = [g.caption, g.date].filter(Boolean).join(" · "); };
+  const visible = () => [...host.querySelectorAll(".g-open")].map(b => +b.dataset.i);
+  const show = i => { cur = i; const g = items[i]; big.src = g.src; big.alt = g.alt; cap.textContent = [g.caption, g.date].filter(Boolean).join(" · "); };
   const step = d => { const v = visible(); const p = v.indexOf(cur); show(v[(p + d + v.length) % v.length]); };
   const close = () => { box.hidden = true; document.body.classList.remove("lb-on"); lastFocus && lastFocus.focus(); };
-  grid.addEventListener("click", e => { const b = e.target.closest(".g-open"); if (!b) return; lastFocus = b; show(+b.dataset.i); box.hidden = false; document.body.classList.add("lb-on"); $(".lb-close", box).focus(); });
+  host.addEventListener("click", e => { const b = e.target.closest(".g-open"); if (!b) return; lastFocus = b; show(+b.dataset.i); box.hidden = false; document.body.classList.add("lb-on"); $(".lb-close", box).focus(); });
   $(".lb-close", box).onclick = close; $(".lb-prev", box).onclick = () => step(-1); $(".lb-next", box).onclick = () => step(1);
   box.addEventListener("click", e => { if (e.target === box) close(); });
   document.addEventListener("keydown", e => { if (box.hidden) return; if (e.key === "Escape") close(); if (e.key === "ArrowLeft") step(-1); if (e.key === "ArrowRight") step(1); });

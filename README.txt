@@ -11,3 +11,5 @@ UPDATE — GALLERY, HERO ANIMATION, CONTACT DETAILS
   Visitors can tap a photo to open it full-screen and swipe or use the arrow keys to move between photos.
 - Home page hero now shows a truck, a learner car (L plate) and a motorcycle driving past.
 - Contact details: Tel 011 264 0215, Cell 082 927 9919, Rasehlo@telkomsa.net (edit in js/data.js).
+
+Gallery: see the comment block above the DDT/MSI/NOVICE lists in js/data.js. Move a photo's line between lists to re-assign it.
