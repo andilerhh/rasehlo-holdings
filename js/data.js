@@ -27,10 +27,10 @@ const NAV = [
 
 /* Add, rename or remove a course here. Cards and the booking dropdown follow. */
 const COURSES = [
-  { id: "beginner", name: "Beginner Driver Development",
+  { id: "beginner", name: "Beginner Driver/rider Development",
     description: "Build confidence, vehicle control and safe driving habits from the very first lesson.",
-    audience: "New drivers who are starting from scratch.",
-    develops: ["Vehicle control", "Confidence on the road", "Safe daily driving habits"],
+    audience: "New drivers/riders who are starting from scratch.",
+    develops: ["Vehicle control", "Confidence on the road", "Safe daily driving/riding habits"],
     duration: "About 1 hour per lesson", price: "" },
   { id: "professional", name: "Professional Driver Preparation",
     description: "Practical training that builds professional driving habits and real-world awareness.",
